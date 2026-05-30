@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>系统管理 - 管网无人场站远程可视化监管平台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="settings">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark"></span><strong>管网无人场站远程可视化监管平台</strong></div>
+        <nav class="tabs" id="tabs"></nav>
+        <div class="top-actions">
+          <button class="level-switch" id="levelSwitch" type="button">省级监管</button>
+          <button class="alarm-bell" id="alarmBell" type="button">告警 <b>12</b></button>
+          <span class="user-dot"></span>
+          <span class="clock" id="clock"></span>
+        </div>
+      </header>
+      <main class="workspace" id="workspace"></main>
+    </div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <div><span class="eyebrow">事件详情</span><h2 id="drawerTitle">周界入侵告警</h2></div>
+        <button class="icon-button" id="closeDrawer" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+    <div class="drawer-mask" id="drawerMask"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

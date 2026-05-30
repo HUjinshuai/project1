@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管网无人场站大屏低保真原型</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 1180px; background: #101820; color: #d5e7ef; font-family: "Microsoft YaHei", Arial, sans-serif; }
+      button { font: inherit; cursor: pointer; }
+      .toolbar { position: sticky; top: 0; z-index: 4; display: flex; gap: 8px; padding: 10px 18px; background: #0a1118; border-bottom: 1px solid #45697a; }
+      .toolbar button { padding: 8px 14px; border: 1px solid #50798c; border-radius: 4px; color: #cceaf6; background: #173142; }
+      .toolbar button.active { color: #fff; background: #196b88; }
+      .screen { display: none; width: 1920px; height: 1080px; padding: 18px; transform-origin: top left; }
+      .screen.active { display: block; }
+      header { display: grid; grid-template-columns: 320px 1fr 430px; align-items: center; height: 72px; padding: 0 16px; border: 1px solid #4f7a8d; background: #132735; }
+      header strong { font-size: 22px; }
+      nav { display: flex; justify-content: center; gap: 8px; }
+      nav span, .selector span { padding: 10px 14px; border: 1px solid #50798c; background: #1a3445; }
+      .selector { display: flex; justify-content: flex-end; gap: 5px; font-size: 13px; }
+      main { display: grid; grid-template-columns: 350px 1fr 390px; gap: 14px; padding-top: 14px; }
+      .column { display: grid; gap: 14px; align-content: start; }
+      .panel { min-height: 160px; border: 1px solid #50798c; background: #142733; }
+      .panel h2 { margin: 0; padding: 12px; border-bottom: 1px solid #45697a; font-size: 16px; }
+      .content { padding: 12px; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .card { min-height: 68px; padding: 10px; border: 1px solid #406272; background: #1b3442; }
+      .card b { display: block; margin-top: 6px; font-size: 22px; color: #80dff3; }
+      .map { position: relative; min-height: 620px; border: 1px solid #50798c; background: #172f3c; overflow: hidden; }
+      .map::before { position: absolute; inset: 50px 120px; border: 2px dashed #75b1c6; content: ""; clip-path: polygon(25% 0, 72% 8%, 94% 35%, 83% 82%, 52% 100%, 10% 75%, 0 35%); background: #1e4350; }
+      .station-map::before { inset: 70px 90px; border-color: #78bf9c; clip-path: polygon(8% 0, 95% 5%, 100% 45%, 86% 100%, 0 90%, 3% 18%); }
+      .marker { position: absolute; width: 18px; height: 18px; border: 2px solid #76d399; border-radius: 50%; background: #12202a; }
+      .marker.red { border-color: #ff6f6f; }
+      .label { position: absolute; padding: 4px 7px; border: 1px solid #50798c; background: #193342; font-size: 12px; }
+      ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+      li { display: flex; justify-content: space-between; padding: 8px; border: 1px solid #406272; background: #1b3442; }
+      .chart { height: 145px; border-left: 1px solid #7192a0; border-bottom: 1px solid #7192a0; background: repeating-linear-gradient(0deg, transparent 0 32px, #31515d 33px 34px); }
+      .buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .buttons button { min-height: 52px; border: 1px solid #50798c; color: #d5e7ef; background: #1b3442; }
+      .breadcrumbs { margin-bottom: 10px; color: #91d8e8; }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button class="active" data-screen="province">原型 1：省级综合态势</button>
+      <button data-screen="district">原型 2：区级地图下钻</button>
+      <button data-screen="station">原型 3：场站设备监管</button>
+    </div>
+
+    <section class="screen active" id="province">
+      <header>
+        <strong>管网无人场站远程可视化监管平台</strong>
+        <nav><span>综合态势</span><span>地图应用</span><span>设备管理</span><span>事件中心</span><span>资源可视化</span><span>系统管理</span></nav>
+        <div class="selector"><span>浙江省</span><span>全部市</span><span>全部区</span><span>全部场站</span></div>
+      </header>
+      <main>
+        <div class="column">
+          <div class="panel"><h2>场站综合概况</h2><div class="content cards"><div class="card">接入场站<b>86</b></div><div class="card">在线场站<b>82</b></div><div class="card">离线场站<b>4</b></div><div class="card">重点监管<b>12</b></div><div class="card">运行率<b>95%</b></div><div class="card">待巡检<b>8</b></div></div></div>
+          <div class="panel"><h2>设备概况</h2><div class="content"><ul><li>周界安防 <b>98.2%</b></li><li>消防设备 <b>99.6%</b></li><li>气体监测 <b>97.4%</b></li><li>动环监控 <b>96.8%</b></li><li>工艺测点 <b>99.1%</b></li></ul></div></div>
+          <div class="panel"><h2>运营概况</h2><div class="content cards"><div class="card">巡检完成率<b>94%</b></div><div class="card">远程处置<b>36</b></div><div class="card">待处理工单<b>7</b></div></div></div>
+        </div>
+        <div class="column">
+          <div class="breadcrumbs">浙江省</div>
+          <div class="map">
+            <span class="label" style="left:44%;top:17%">杭州 16</span><span class="label" style="left:63%;top:35%">宁波 12</span><span class="label" style="left:41%;top:68%">温州 18</span><span class="label" style="left:27%;top:45%">金华 11</span>
+            <i class="marker" style="left:48%;top:29%"></i><i class="marker red" style="left:46%;top:61%"></i><i class="marker" style="left:66%;top:46%"></i><i class="marker" style="left:33%;top:53%"></i>
+          </div>
+          <div class="panel"><h2>近 24 小时报警趋势</h2><div class="content chart"></div></div>
+        </div>
+        <div class="column">
+          <div class="panel"><h2>报警分类</h2><div class="content"><ul><li>周界入侵 <b>32%</b></li><li>设备离线 <b>24%</b></li><li>动环异常 <b>18%</b></li><li>消防报警 <b>9%</b></li></ul></div></div>
+          <div class="panel"><h2>风险排行</h2><div class="content"><ul><li>永嘉县 <b>96</b></li><li>龙湾区 <b>82</b></li><li>瓯海区 <b>76</b></li></ul></div></div>
+          <div class="panel"><h2>实时事件</h2><div class="content"><ul><li>永嘉输气站 周界入侵</li><li>瑞安分输站 摄像机离线</li><li>瓯海阀室 温湿度异常</li><li>龙湾无人站 门禁异常</li></ul></div></div>
+        </div>
+      </main>
+    </section>
+
+    <section class="screen" id="district">
+      <header><strong>管网无人场站远程可视化监管平台</strong><nav><span>综合态势</span><span>地图应用</span><span>设备管理</span><span>事件中心</span><span>资源可视化</span><span>系统管理</span></nav><div class="selector"><span>浙江省</span><span>温州市</span><span>永嘉县</span><span>全部场站</span></div></header>
+      <main>
+        <div class="column"><div class="panel"><h2>永嘉县场站概况</h2><div class="content cards"><div class="card">场站<b>12</b></div><div class="card">在线<b>11</b></div><div class="card">报警<b>3</b></div></div></div><div class="panel"><h2>设备分类在线率</h2><div class="content"><ul><li>周界 <b>97%</b></li><li>消防 <b>100%</b></li><li>气体 <b>96%</b></li><li>工艺 <b>99%</b></li></ul></div></div></div>
+        <div class="column"><div class="breadcrumbs">浙江省 &gt; 温州市 &gt; 永嘉县</div><div class="map"><span class="label" style="left:28%;top:27%">永嘉输气站</span><span class="label" style="left:61%;top:31%">桥头阀室</span><span class="label" style="left:46%;top:63%">瓯北分输站</span><i class="marker red" style="left:39%;top:39%"></i><i class="marker" style="left:66%;top:44%"></i><i class="marker" style="left:52%;top:69%"></i></div><div class="panel"><h2>场站报警趋势</h2><div class="content chart"></div></div></div>
+        <div class="column"><div class="panel"><h2>风险场站排行</h2><div class="content"><ul><li>永嘉输气站 <b>96</b></li><li>桥头阀室 <b>72</b></li><li>瓯北分输站 <b>58</b></li></ul></div></div><div class="panel"><h2>实时报警</h2><div class="content"><ul><li>周界防区-3 入侵报警</li><li>气体探测器-02 预警</li><li>配电柜-01 通信异常</li></ul></div></div></div>
+      </main>
+    </section>
+
+    <section class="screen" id="station">
+      <header><strong>管网无人场站远程可视化监管平台</strong><nav><span>综合态势</span><span>地图应用</span><span>设备管理</span><span>事件中心</span><span>资源可视化</span><span>系统管理</span></nav><div class="selector"><span>浙江省</span><span>温州市</span><span>永嘉县</span><span>永嘉输气站</span></div></header>
+      <main>
+        <div class="column"><div class="panel"><h2>场站设备总览</h2><div class="content cards"><div class="card">设备总数<b>428</b></div><div class="card">在线<b>416</b></div><div class="card">报警<b>3</b></div></div></div><div class="panel"><h2>设备分类</h2><div class="content"><ul><li>周界安防 <b>28</b></li><li>消防设备 <b>37</b></li><li>工艺测点 <b>168</b></li><li>动环监控 <b>42</b></li></ul></div></div><div class="panel"><h2>远程联动控制</h2><div class="content buttons"><button>声光报警</button><button>广播喊话</button><button>开启照明</button><button>门禁锁定</button><button>防区布防</button><button>远程开关</button></div></div></div>
+        <div class="column"><div class="breadcrumbs">浙江省 &gt; 温州市 &gt; 永嘉县 &gt; 永嘉输气站</div><div class="map station-map"><span class="label" style="left:18%;top:24%">防区-3 报警</span><span class="label" style="left:61%;top:28%">工艺区</span><span class="label" style="left:42%;top:70%">门禁入口</span><i class="marker red" style="left:26%;top:34%"></i><i class="marker" style="left:69%;top:40%"></i><i class="marker" style="left:51%;top:75%"></i></div><div class="panel"><h2>设备状态趋势</h2><div class="content chart"></div></div></div>
+        <div class="column"><div class="panel"><h2>实时告警</h2><div class="content"><ul><li>周界摄像机-03 入侵报警</li><li>气体探测器-02 浓度预警</li><li>配电柜-01 通信异常</li></ul></div></div><div class="panel"><h2>重点测点</h2><div class="content cards"><div class="card">压力<b>2.36MPa</b></div><div class="card">流量<b>326m³/h</b></div><div class="card">可燃气体<b>6%LEL</b></div><div class="card">温度<b>24.6°C</b></div><div class="card">湿度<b>58%</b></div><div class="card">电压<b>220V</b></div></div></div><div class="panel"><h2>处置时间轴</h2><div class="content"><ul><li>10:42 设备触发告警</li><li>10:42 自动定位防区</li><li>10:43 已推送值班员</li></ul></div></div></div>
+      </main>
+    </section>
+
+    <script>
+      document.querySelectorAll(".toolbar button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".toolbar button").forEach((item) => item.classList.remove("active"));
+          document.querySelectorAll(".screen").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          document.querySelector(`#${button.dataset.screen}`).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
