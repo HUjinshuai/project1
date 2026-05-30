@@ -146,6 +146,7 @@ a {
 
 .level-switch,
 .alarm-bell,
+.fullscreen-toggle,
 .icon-button,
 .primary-button,
 .ghost-button {
@@ -165,6 +166,49 @@ a {
 
 .alarm-bell b {
   color: var(--red);
+}
+
+.fullscreen-toggle {
+  position: relative;
+  width: 34px;
+  padding: 0;
+}
+
+.fullscreen-toggle span,
+.fullscreen-toggle span::before,
+.fullscreen-toggle span::after {
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--cyan);
+  content: "";
+}
+
+.fullscreen-toggle span {
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.fullscreen-toggle span::before {
+  inset: auto -10px -10px auto;
+  width: 9px;
+  height: 9px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.fullscreen-toggle span::after {
+  display: none;
+}
+
+.fullscreen-toggle.active {
+  border-color: var(--line-strong);
+  background: rgba(24, 115, 168, 0.9);
+  box-shadow: 0 0 16px rgba(53, 214, 255, 0.26);
+}
+
+.fullscreen-toggle.active span {
+  inset: 10px;
+  transform: rotate(180deg);
 }
 
 .user-dot {

@@ -124,6 +124,7 @@ const drawer = document.querySelector("#drawer");
 const drawerMask = document.querySelector("#drawerMask");
 const drawerTitle = document.querySelector("#drawerTitle");
 const drawerBody = document.querySelector("#drawerBody");
+const fullscreenToggle = document.querySelector("#fullscreenToggle");
 
 function loadData(key, fallback) {
   const saved = localStorage.getItem(key);
@@ -543,6 +544,33 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
+function updateFullscreenToggle() {
+  if (!fullscreenToggle) return;
+  const isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  fullscreenToggle.classList.toggle("active", isFullscreen);
+  fullscreenToggle.setAttribute("aria-label", isFullscreen ? "退出全屏" : "进入全屏");
+  fullscreenToggle.setAttribute("title", isFullscreen ? "退出全屏" : "进入全屏");
+}
+
+async function toggleFullscreen() {
+  const canFullscreen = document.fullscreenEnabled || document.webkitFullscreenEnabled || document.documentElement.webkitRequestFullscreen;
+  if (!canFullscreen) {
+    showToast("当前浏览器不支持全屏模式");
+    return;
+  }
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else document.webkitExitFullscreen();
+    } else {
+      if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+      else document.documentElement.webkitRequestFullscreen();
+    }
+  } catch (error) {
+    showToast("请允许浏览器进入全屏");
+  }
+}
+
 function render() {
   renderTabs();
   renderHierarchy();
@@ -637,6 +665,9 @@ document.querySelector("#closeDrawer").addEventListener("click", closeDrawer);
 drawerMask.addEventListener("click", closeDrawer);
 document.querySelector("#alarmBell").addEventListener("click", () => openEventDetail(events[0].id));
 document.querySelector("#levelSwitch").addEventListener("click", () => { window.location.href = state.activeTab === "station" ? "./index.html" : "./station.html"; });
+if (fullscreenToggle) fullscreenToggle.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFullscreenToggle);
+document.addEventListener("webkitfullscreenchange", updateFullscreenToggle);
 
 function tickClock() {
   const now = new Date();
@@ -644,5 +675,6 @@ function tickClock() {
 }
 
 render();
+updateFullscreenToggle();
 tickClock();
 setInterval(tickClock, 1000);
