@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>系统管理 - 浙江作业区综合安防平台</title>
+    <link rel="stylesheet" href="./security.css" />
+  </head>
+  <body>
+    <div class="security-shell">
+      <header class="security-header">
+        <div class="header-left">
+          <span class="logo-mark"></span>
+          <div>
+            <strong>浙江作业区综合安防平台</strong>
+            <small>Role Permission / Server Threshold / Log Audit</small>
+          </div>
+        </div>
+        <nav class="security-nav">
+          <a href="./security.html">综合态势</a>
+          <a href="./security-map.html">地图应用</a>
+          <a href="./security-resources.html">资源可视化</a>
+          <a href="./security-video.html">视频监控</a>
+          <a href="./security-events.html">事件中心</a>
+          <a class="active" href="./security-system.html">系统管理</a>
+        </nav>
+        <div class="header-right">
+          <select><option>浙江省</option></select>
+          <select><option>温州市</option></select>
+          <select><option>永嘉县</option></select>
+          <select><option>永嘉站</option></select>
+          <button type="button">全屏</button>
+          <span>2026-06-16 10:18:36</span>
+        </div>
+      </header>
+
+      <main class="security-page crud-page" data-crud-page="system">
+        <section class="panel crud-sidebar">
+          <div class="panel-title">管理入口</div>
+          <ul class="tree-menu" id="crudMenu"></ul>
+        </section>
+
+        <section class="panel crud-table-panel">
+          <div class="panel-title" id="crudTitle">管理列表</div>
+          <div class="query-bar">
+            <input id="crudKeyword" placeholder="输入关键字查询" />
+            <button id="crudSearch" type="button">查询</button>
+            <button id="crudReset" type="button">重置</button>
+            <button id="crudCreate" type="button">新增</button>
+            <button id="crudExport" type="button">导出</button>
+          </div>
+          <div id="crudSummary" class="crud-summary"></div>
+          <div class="crud-table-wrap">
+            <table id="crudTable"></table>
+          </div>
+        </section>
+
+        <section class="panel crud-form-panel">
+          <div class="panel-title" id="crudFormTitle">新增记录</div>
+          <form id="crudForm" class="crud-form"></form>
+        </section>
+      </main>
+    </div>
+    <script src="./security.js"></script>
+  </body>
+</html>

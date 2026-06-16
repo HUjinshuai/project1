@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>地图应用 - 浙江作业区综合安防平台</title>
+    <link rel="stylesheet" href="./security.css" />
+  </head>
+  <body>
+    <div class="security-shell">
+      <header class="security-header">
+        <div class="header-left"><span class="logo-mark"></span><div><strong>浙江作业区综合安防平台</strong><small>Map Drilldown / Station 3D Model / Security Point Cloud</small></div></div>
+        <nav class="security-nav">
+          <a href="./security.html">综合态势</a><a class="active" href="./security-map.html">地图应用</a><a href="./security-resources.html">资源可视化</a><a href="./security-video.html">视频监控</a><a href="./security-events.html">事件中心</a><a href="./security-system.html">系统管理</a>
+        </nav>
+        <div class="header-right"><select><option>浙江省</option></select><select><option>温州市</option></select><select><option>永嘉县</option></select><select><option>永嘉站</option></select><button type="button">全屏</button><span>2026-06-16 10:18:36</span></div>
+      </header>
+
+      <main class="security-page map-page">
+        <section class="panel map-tree">
+          <div class="panel-title">组织与图层</div>
+          <ul class="tree-menu">
+            <li class="open">浙江省监管中心</li>
+            <li class="open">温州市监管中心</li>
+            <li class="open">永嘉县运维中心</li>
+            <li class="active">永嘉站</li>
+          </ul>
+          <div class="layer-box">
+            <label><input type="checkbox" checked /> 视频监控</label>
+            <label><input type="checkbox" checked /> 门禁点位</label>
+            <label><input type="checkbox" checked /> 周界防区</label>
+            <label><input type="checkbox" checked /> 火灾报警</label>
+            <label><input type="checkbox" checked /> 激光甲烷</label>
+            <label><input type="checkbox" checked /> 动环主机</label>
+          </div>
+        </section>
+
+        <section class="panel map-main">
+          <div class="panel-title">省市区站地图下钻</div>
+          <div class="large-map-stage">
+            <div class="province-shape large"></div>
+            <button class="site-node green" style="left:32%;top:32%"><span>杭州</span><b>0</b></button>
+            <button class="site-node yellow" style="left:65%;top:39%"><span>宁波</span><b>1</b></button>
+            <button class="site-node red" style="left:52%;top:72%"><span>永嘉站</span><b>3</b></button>
+            <button class="site-node green" style="left:42%;top:55%"><span>金华</span><b>0</b></button>
+            <div class="drill-path">浙江省 / 温州市 / 永嘉县 / 永嘉站</div>
+          </div>
+        </section>
+
+        <section class="panel station-model-panel">
+          <div class="panel-title">站级 3D 模型与设备点位</div>
+          <div class="station-model">
+            <div class="model-ground"><i class="camera"></i><i class="access"></i><i class="fire"></i><i class="laser"></i><i class="env"></i></div>
+            <div class="model-summary">
+              <strong>永嘉站</strong>
+              <span>视频 18</span><span>门禁 6</span><span>周界 16</span><span>激光甲烷 9</span><span>火灾 10</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel map-detail">
+          <div class="panel-title">点位运行信息</div>
+          <table><thead><tr><th>点位</th><th>系统</th><th>状态</th><th>告警</th><th>操作</th></tr></thead><tbody>
+            <tr><td>周界摄像机-03</td><td>视频监控</td><td class="ok">在线</td><td class="hot">周界入侵</td><td>查看视频</td></tr>
+            <tr><td>激光云台-9</td><td>激光甲烷</td><td class="ok">在线</td><td class="warn">浓度预警</td><td>实时数据</td></tr>
+            <tr><td>门禁入口-01</td><td>门禁系统</td><td class="ok">在线</td><td>正常</td><td>通行记录</td></tr>
+          </tbody></table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

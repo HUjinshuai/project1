@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>视频监控 - 浙江作业区综合安防平台</title>
+    <link rel="stylesheet" href="./security.css" />
+  </head>
+  <body>
+    <div class="security-shell">
+      <header class="security-header">
+        <div class="header-left"><span class="logo-mark"></span><div><strong>浙江作业区综合安防平台</strong><small>Live Video / Playback / AI Alarm Linkage</small></div></div>
+        <nav class="security-nav">
+          <a href="./security.html">综合态势</a><a href="./security-map.html">地图应用</a><a href="./security-resources.html">资源可视化</a><a class="active" href="./security-video.html">视频监控</a><a href="./security-events.html">事件中心</a><a href="./security-system.html">系统管理</a>
+        </nav>
+        <div class="header-right"><select><option>浙江省</option></select><select><option>温州市</option></select><select><option>永嘉县</option></select><select><option>永嘉站</option></select><button type="button">全屏</button><span>2026-06-16 10:18:36</span></div>
+      </header>
+
+      <main class="security-page video-page">
+        <section class="panel camera-tree">
+          <div class="panel-title">点位树</div>
+          <ul class="tree-menu"><li class="active">永嘉站</li><li>周界防区-3</li><li>工艺区全景</li><li>门禁入口</li><li>调压区</li><li>配电间</li><li>站控室</li></ul>
+        </section>
+
+        <section class="panel monitor-wall-panel">
+          <div class="panel-title">实时监控墙</div>
+          <div class="monitor-grid">
+            <div class="monitor alarm"><span>周界防区-3</span><b>ALARM</b></div>
+            <div class="monitor"><span>工艺区全景</span><b>LIVE</b></div>
+            <div class="monitor"><span>门禁入口</span><b>LIVE</b></div>
+            <div class="monitor"><span>调压区</span><b>LIVE</b></div>
+            <div class="monitor"><span>配电间</span><b>LIVE</b></div>
+            <div class="monitor"><span>站控室</span><b>LIVE</b></div>
+          </div>
+        </section>
+
+        <section class="panel video-linkage">
+          <div class="panel-title">告警联动</div>
+          <ul class="alarm-list"><li><b>10:18:28</b><span>周界摄像机-03 触发入侵</span><em>紧急</em></li><li><b>10:12:03</b><span>激光云台甲烷预警</span><em>重要</em></li><li><b>09:58:44</b><span>门禁异常通行</span><em>一般</em></li></ul>
+          <div class="action-row"><button>截图</button><button>回放</button><button>派单</button><button>广播喊话</button></div>
+        </section>
+
+        <section class="panel ptz-panel">
+          <div class="panel-title">云台与巡航控制</div>
+          <div class="ptz-pad"><button>↑</button><button>←</button><button>●</button><button>→</button><button>↓</button></div>
+          <div class="storage-bars"><div><span>变倍</span><i style="width:42%"></i><b>4x</b></div><div><span>焦距</span><i style="width:64%"></i><b>6</b></div><div><span>巡航速度</span><i style="width:56%"></i><b>5</b></div></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

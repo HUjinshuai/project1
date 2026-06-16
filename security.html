@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浙江作业区综合安防平台</title>
+    <link rel="stylesheet" href="./security.css" />
+  </head>
+  <body>
+    <div class="security-shell">
+      <header class="security-header">
+        <div class="header-left">
+          <span class="logo-mark"></span>
+          <div>
+            <strong>浙江作业区综合安防平台</strong>
+            <small>Province / City / District / Station Security Operation Center</small>
+          </div>
+        </div>
+        <nav class="security-nav">
+          <a class="active" href="./security.html">综合态势</a>
+          <a href="./security-map.html">地图应用</a>
+          <a href="./security-resources.html">资源可视化</a>
+          <a href="./security-video.html">视频监控</a>
+          <a href="./security-events.html">事件中心</a>
+          <a href="./security-system.html">系统管理</a>
+        </nav>
+        <div class="header-right">
+          <select><option>浙江省</option></select>
+          <select><option>温州市</option></select>
+          <select><option>永嘉县</option></select>
+          <select><option>永嘉站</option></select>
+          <button type="button">全屏</button>
+          <span>2026-06-16 10:18:36</span>
+        </div>
+      </header>
+
+      <main class="security-dashboard">
+        <section class="panel overview-panel">
+          <div class="panel-title">综合运行态势</div>
+          <div class="kpi-grid">
+            <div class="kpi"><span>场站总数</span><strong>286</strong><em>座</em></div>
+            <div class="kpi good"><span>在线场站</span><strong>278</strong><em>座</em></div>
+            <div class="kpi bad"><span>离线场站</span><strong>8</strong><em>座</em></div>
+            <div class="kpi"><span>设备总数</span><strong>4,328</strong><em>台</em></div>
+            <div class="kpi good"><span>在线设备</span><strong>4,213</strong><em>台</em></div>
+            <div class="kpi warn"><span>未处理事件</span><strong>18</strong><em>起</em></div>
+          </div>
+        </section>
+
+        <section class="panel subsystem-panel">
+          <div class="panel-title">子系统在线率</div>
+          <ul class="rate-list">
+            <li><span>视频监控系统</span><b>98.2%</b><i style="width:98%"></i></li>
+            <li><span>门禁系统</span><b>97.6%</b><i style="width:97%"></i></li>
+            <li><span>周界系统</span><b>96.8%</b><i style="width:96%"></i></li>
+            <li><span>智能分析系统</span><b>95.4%</b><i style="width:95%"></i></li>
+            <li><span>激光云台系统</span><b>94.9%</b><i style="width:94%"></i></li>
+            <li><span>火灾 / 灭火系统</span><b>99.1%</b><i style="width:99%"></i></li>
+          </ul>
+        </section>
+
+        <section class="panel map-panel">
+          <div class="panel-title">省市区站地图下钻与站级 3D 模型</div>
+          <div class="map-stage">
+            <div class="province-shape"></div>
+            <button class="site-node red" style="left: 54%; top: 69%"><span>永嘉站</span><b>3</b></button>
+            <button class="site-node green" style="left: 39%; top: 38%"><span>杭州</span><b>0</b></button>
+            <button class="site-node yellow" style="left: 67%; top: 44%"><span>宁波</span><b>1</b></button>
+            <button class="site-node green" style="left: 45%; top: 58%"><span>金华</span><b>0</b></button>
+            <div class="model-card">
+              <strong>永嘉站 3D 安防点位</strong>
+              <div class="model-box">
+                <i class="camera"></i>
+                <i class="access"></i>
+                <i class="fire"></i>
+                <i class="laser"></i>
+              </div>
+              <p>设备点位：视频 18 / 门禁 6 / 周界 16 / 激光甲烷 9</p>
+            </div>
+          </div>
+          <div class="device-filter">
+            <label><input type="checkbox" checked /> 视频监控</label>
+            <label><input type="checkbox" checked /> 门禁</label>
+            <label><input type="checkbox" checked /> 周界</label>
+            <label><input type="checkbox" checked /> 火灾</label>
+            <label><input type="checkbox" checked /> 激光甲烷</label>
+            <label><input type="checkbox" checked /> 动环</label>
+          </div>
+        </section>
+
+        <section class="panel alarm-panel">
+          <div class="panel-title">告警处理统计</div>
+          <div class="time-tabs"><button>今日</button><button>本周</button><button>本月</button><button>自定义</button></div>
+          <div class="donut-row">
+            <div class="donut"><span>处理率<br><b>86.8%</b></span></div>
+            <div class="alarm-metrics">
+              <div><span>事件总数</span><strong>136</strong></div>
+              <div><span>已处理</span><strong>118</strong></div>
+              <div><span>未处理</span><strong class="hot">18</strong></div>
+            </div>
+          </div>
+          <ul class="alarm-list">
+            <li><b>10:18:28</b><span>永嘉站 周界入侵</span><em>紧急</em></li>
+            <li><b>10:12:03</b><span>激光甲烷浓度超限</span><em>重要</em></li>
+            <li><b>09:58:44</b><span>动环主机温湿度异常</span><em>一般</em></li>
+            <li><b>09:33:19</b><span>门禁异常通行</span><em>一般</em></li>
+          </ul>
+        </section>
+
+        <section class="panel server-panel">
+          <div class="panel-title">服务器与服务组件运维</div>
+          <div class="server-grid">
+            <div><span>服务器总数</span><strong>24</strong></div>
+            <div><span>在线</span><strong>23</strong></div>
+            <div><span>离线</span><strong class="hot">1</strong></div>
+            <div><span>在线率</span><strong>95.8%</strong></div>
+          </div>
+          <table>
+            <thead><tr><th>服务器</th><th>CPU</th><th>内存</th><th>磁盘</th><th>结论</th></tr></thead>
+            <tbody>
+              <tr><td>SEC-APP-01</td><td>42%</td><td>58%</td><td>61%</td><td class="ok">正常</td></tr>
+              <tr><td>SEC-VIDEO-02</td><td>76%</td><td>81%</td><td>68%</td><td class="warn">预警</td></tr>
+              <tr><td>SEC-DB-01</td><td>55%</td><td>63%</td><td>72%</td><td class="ok">正常</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel resource-panel">
+          <div class="panel-title">资源可视化与设备台账</div>
+          <div class="resource-layout">
+            <ul class="resource-menu">
+              <li class="active">周界系统</li>
+              <li>门禁系统</li>
+              <li>智能分析</li>
+              <li>激光甲烷</li>
+              <li>数据采集</li>
+              <li>网络监测</li>
+            </ul>
+            <table>
+              <thead><tr><th>设备名称</th><th>系统</th><th>类型</th><th>在线</th><th>状态</th><th>位置</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>周界摄像机-03</td><td>视频监控</td><td>枪机</td><td class="ok">在线</td><td class="hot">报警</td><td>防区-3</td><td>视频 / 录像 / 配置</td></tr>
+                <tr><td>门禁控制器-01</td><td>门禁系统</td><td>门禁</td><td class="ok">在线</td><td>正常</td><td>入口</td><td>通行 / 权限 / 配置</td></tr>
+                <tr><td>激光云台-9</td><td>激光甲烷</td><td>云台</td><td class="ok">在线</td><td class="warn">预警</td><td>工艺区</td><td>实时 / 历史 / 阈值</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel storage-panel">
+          <div class="panel-title">数据存储与日志占比</div>
+          <div class="storage-bars">
+            <div><span>数据接收量</span><i style="width:76%"></i><b>1.86TB</b></div>
+            <div><span>业务数据</span><i style="width:63%"></i><b>8.42TB</b></div>
+            <div><span>登录日志</span><i style="width:38%"></i><b>38%</b></div>
+            <div><span>操作日志</span><i style="width:44%"></i><b>44%</b></div>
+            <div><span>配置日志</span><i style="width:18%"></i><b>18%</b></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
